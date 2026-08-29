@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界观设定画廊</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family:"Microsoft Yahei",sans-serif;
+        }
+        body{
+            background:#0b0b14;
+            color:#eee;
+            min-height:100vh;
+        }
+
+        /* 顶部导航栏 */
+        .nav{
+            display:flex;
+            justify-content:center;
+            gap:40px;
+            padding:24px 0;
+            background:#10101e;
+            border-bottom:1px solid #292944;
+        }
+        .nav a{
+            color:#b8a8cc;
+            text-decoration:none;
+            font-size:1rem;
+            transition:0.3s;
+        }
+        .nav a.active{
+            color:#e2c9ff;
+            border-bottom:2px solid #7b5fb9;
+            padding-bottom:6px;
+        }
+        .nav a:hover{
+            color:#e2c9ff;
+        }
+
+        /* 页面容器：默认隐藏所有页面 */
+        .page{
+            display:none;
+            padding:40px 20px;
+            max-width:1200px;
+            margin:0 auto;
+        }
+        .page.active{
+            display:block;
+        }
+
+        /* 世界观页面样式 */
+        .world-title{
+            font-size:2.2rem;
+            color:#e2c9ff;
+            text-align:center;
+            margin-bottom:30px;
+        }
+        .world-block{
+            background:#151526;
+            border:1px solid #292944;
+            border-radius:12px;
+            padding:30px;
+            margin-bottom:24px;
+        }
+        .world-block h2{
+            color:#d8c4f0;
+            margin-bottom:16px;
+            font-size:1.4rem;
+        }
+        .world-block p{
+            color:#ccc;
+            line-height:1.9;
+            font-size:1rem;
+        }
+
+        /* 画廊原有样式 */
+        header{
+            text-align:center;
+            padding:20px 20px 30px;
+        }
+        h1{
+            font-size:2.4rem;
+            letter-spacing:4px;
+            color:#e2c9ff;
+            margin-bottom:12px;
+        }
+        .desc{
+            max-width:700px;
+            margin:0 auto 24px;
+            color:#b8a8cc;
+            line-height:1.7;
+        }
+        .search-box{
+            max-width:500px;
+            margin:0 auto 30px;
+        }
+        #searchInput{
+            width:100%;
+            padding:14px 20px;
+            font-size:1rem;
+            border-radius:8px;
+            border: 1px solid #292944;
+            background:#151526;
+            color:#fff;
+            outline:none;
+        }
+        #searchInput:focus{
+            border-color:#7b5fb9;
+        }
+        .tip-text{
+            text-align:center;
+            color:#888;
+            margin-bottom:20px;
+            display:none;
+        }
+        .gallery-wrap{
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 20px 40px;
+            display:grid;
+            grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+            gap:24px;
+        }
+        .card{
+            background:#151526;
+            border-radius:12px;
+            overflow:hidden;
+            cursor:pointer;
+            transition:0.3s ease;
+            border:1px solid #292944;
+        }
+        .card.hide{
+            display: none;
+        }
+        .card:hover{
+            transform:translateY(-6px);
+            border-color:#7b5fb9;
+            box-shadow:0 8px 24px #3c2b6370;
+        }
+        .card-img{
+            width:100%;
+            height:200px;
+            background:#22223b;
+        }
+        .card-img img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .card-info{
+            padding:18px;
+        }
+        .card-title{
+            font-size:1.2rem;
+            margin-bottom:8px;
+            color:#e7d8ff;
+        }
+        .card-text{
+            font-size:0.9rem;
+            color:#aaa;
+            line-height:1.6;
+        }
+        .lightbox{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.88);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:999;
+            padding:30px;
+        }
+        .lightbox-box{
+            max-width:900px;
+            background:#141424;
+            border-radius:12px;
+            overflow:hidden;
+        }
+        #popImg{
+            width:100%;
+            max-height:550px;
+            object-fit:contain;
+            background:#0b0b14;
+        }
+        .light-content{
+            padding:24px;
+        }
+        .light-title{
+            font-size:1.6rem;
+            margin-bottom:10px;
+            color:#e2c9ff;
+        }
+        .light-desc{
+            line-height:1.8;
+            color:#ccc;
+        }
+        .close-btn{
+            margin-top:16px;
+            padding:10px 24px;
+            border:none;
+            border-radius:6px;
+            background:#6048a0;
+            color:white;
+            cursor:pointer;
+        }
+        .close-btn:hover{
+            background:#7b5fb9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="nav">
+    <a href="#world" class="nav-link active" data-page="world">甜果大陆</a>
+    <a href="#gallery" class="nav-link" data-page="gallery">同人作品</a>
+</div>
+
+<!-- 页面1：世界观独立页面 -->
+<div class="page active" id="page-world">
+    <h1 class="world-title">欢迎来到甜果大陆，请同果仔一起去见证大陆的风采吧!
+珍惜每一段相遇                                ------某青岩
+                                                              甜果大陆创始人</h1>
+
+    <div class="world-block">
+        <h2>甜果大陆的现实地位</h2>
+        <p>甜果大陆是抖音创作者某青岩于2026年3月14日领衔设定并推广的一个自创oc世界观，经抖音用户夜雎stupid整理汇总后形成的网络热门圈子。截止至2026年3月15日，该圈子可统计参与人数已超过600人。<br/>
+甜果大陆的内容由其世界观、自然环境、其特有的生物和生态系统组成，允许成员自主二创并丰富内容。<br/>
+甜果大陆的主要生物兼创作作品是果仔。<br/>
+甜果大陆世界观的创作者们称为果子。</p>
+    </div>
+
+    <div class="world-block">
+        <h2>核心规则</h2>
+        <p>又称果精灵，用于驱动整个身体的内部核心为一颗种子，如果种子破损将会陷入麻木状态，会加速腐败变质。<br/>
+        像普通水果一样到了一定时间会发霉变质，是一种死亡的预兆。<br/>
+        果仔由四季树诞生，死后也会化为其养分。<br/>
+        果仔可以是不同的水果，但核心是一样的。<br/>
+        果仔可以种植自己对应的水果，并且可以在特殊节日果酱节展示成果。<br/>
+        到了冬天他们会进入冬眠，可以在准备好的土壤里独自或共同冬眠，但有些果仔会在此期间无声腐败发霉从而就此长眠。</p>
+    </div>
+
+    <div class="world-block">
+        <h2>职业分化</h2>
+        <p><strong>果酱师</strong>：以水果制成果酱 果汁以及其他果制品 ，主要负责果仔们的日常饮食，以及把果制品售卖到周边国家，和森林中的动物做交易用制作的果酱换到一些平时果仔们很难获得的材料<br/>
+        <strong>果骑士</strong>：有着强大的能力，保护其他的果仔防御外来物种的入侵 ，会在国土周边进行巡逻 ，四季树周边也会有果骑士防止新生的果仔遭到外界伤害<br/>
+        <strong>植果员</strong>：会种植一些长出普通水果的果树给果酱师提供材料，以及圈养一些小型动物帮助植果，会定期去集体照料四季树<br/>
+        <strong>果医</strong>：负责照料受伤的果仔，以及新诞生的果仔进行引导 ，定期查看四季树的情况 ，寻找草药，擅长识别有毒物质</p>
+    </div>
+
+     <div class="world-block">
+        <h2>英灵殿</h2>
+        <p><strong>青岩</strong>：甜果大陆世界观的原创作者、建设者。其创作萌芽可追溯至2025年6月12日，历经多版修改、删减与扩充，曾在创作瓶颈中挣扎，也数次萌生放弃的念头。2026年3月14日，「甜果大陆」世界观正式公布。<br/>
+        <strong>夜雎stupid</strong>：甜果大陆的官网制作人、词条制作者，元老级人物，半建设者，早年间独爱艺术创作，后续转入数字媒体技术行业，于2026年3月15日发现甜果大陆世界观并大力支持，在沟通后担任目前唯一技术人员。<br/>
+        <strong>救济</strong>：甜果大陆优秀创作者，元老级人物，性格善良，技术部人员，于圈子发展中期因现生原因退网，值得所有后来人敬仰。<br/>
+        <strong>哭哭小猫</strong>：甜果大陆优秀创作者，中生代人物，热衷官方外的创造，番外创作者，宣传主力之一。</p>
+    </div>
+</div>
+
+<!-- 页面2：画廊图鉴页面 -->
+<div class="page" id="page-gallery">
+    <header>
+        <h1>世界观图鉴画廊</h1>
+        <p class="desc">截至2026/8/29的夜雎官方投稿新视频下内容<br/>
+        注：若要投稿请前往https://www.douyin.com/note/7649407585124882559count=10&cursor=0
+&enter_method=post&modeFrom=serPost&previous_page=personal_homepage&secUid=
+MS4wLjABAAAAcDZw0YPvvgRA592CISYrWuV74403BwkPJLjpCUTPiJXKHFWeq7bZHabM_KJO3YT</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索关键词...">
+        </div>
+        <p class="tip-text" id="noResult">没有找到匹配的条目</p>
+    </header>
+
+    <div class="gallery-wrap">
+        <!-- 修改 data-img 和 src 为你 images 文件夹里对应的图片 -->
+        <div class="card" 
+     data-title="胭胭" 
+     data-desc="制作人：海棠吖"
+     data-img="https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-p14lwwcsbr/2f3a2a9b83224fbf8df72b812d20e1e4~tplv-p14lwwcsbr-medium-webp:248:332:q75.webp?lk3s=7b078dd2&x-expires=1788026400&x-signature=kELtad2zoCeUfcVXd28MRiSKkJs%3D&from=2064092626&se=false&sc=thumb&biz_tag=aweme_comment&l=20260829201310AEFDF1ECF257E4D10151">
+    <div class="card-img">
+        <img src="https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-p14lwwcsbr/2f3a2a9b83224fbf8df72b812d20e1e4~tplv-p14lwwcsbr-medium-webp:248:332:q75.webp?lk3s=7b078dd2&x-expires=1788026400&x-signature=kELtad2zoCeUfcVXd28MRiSKkJs%3D&from=2064092626&se=false&sc=thumb&biz_tag=aweme_comment&l=20260829201310AEFDF1ECF257E4D10151" alt="海棠吖">
+    </div>
+    <div class="card-info">
+        <h3 class="card-title">胭胭</h3>
+        <p class="card-text">果医</p>
+    </div>
+</div>
+
+
+        <div class="card" 
+     data-title="草木莓果" 
+     data-desc="制作人：苹果大帝（小贾重度依赖）"
+     data-img="https://p26-sign.douyinpic.com/tos-cn-i-p14lwwcsbr/8f95a74a764642548cf7535ab0446497~tplv-p14lwwcsbr-medium-webp:248:332:q75.webp?lk3s=7b078dd2&x-expires=1788026400&x-signature=mbXcbI9t2%2BKdanh3N0drKVk6UdI%3D&from=2064092626&se=false&sc=thumb&biz_tag=aweme_comment&l=20260829201310AEFDF1ECF257E4D10151">
+    <div class="card-img">
+        <img src="https://p26-sign.douyinpic.com/tos-cn-i-p14lwwcsbr/8f95a74a764642548cf7535ab0446497~tplv-p14lwwcsbr-medium-webp:248:332:q75.webp?lk3s=7b078dd2&x-expires=1788026400&x-signature=mbXcbI9t2%2BKdanh3N0drKVk6UdI%3D&from=2064092626&se=false&sc=thumb&biz_tag=aweme_comment&l=20260829201310AEFDF1ECF257E4D10151" alt="苹果大帝（小贾重度依赖）">
+    </div>
+    <div class="card-info">
+        <h3 class="card-title">草木莓果</h3>
+        <p class="card-text">果酱师</p>
+    </div>
+</div>
+    </div>
+<p class="desc">ps：你们最好不改名要不可费劲了</p>
+</div>
+
+<!-- 大图弹窗 -->
+<div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+        <img id="popImg" src="" alt="">
+        <div class="light-content">
+            <h2 class="light-title" id="lightTitle"></h2>
+            <p class="light-desc" id="lightDesc"></p>
+            <button class="close-btn" onclick="closeLight()">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== 页面切换逻辑 ==========
+const navLinks = document.querySelectorAll('.nav-link');
+const pages = document.querySelectorAll('.page');
+
+navLinks.forEach(link=>{
+    link.onclick = function(e){
+        e.preventDefault();
+        let target = this.dataset.page;
+
+        navLinks.forEach(l=>l.classList.remove('active'));
+        this.classList.add('active');
+
+        pages.forEach(p=>{
+            p.classList.remove('active');
+        })
+        document.getElementById('page-'+target).classList.add('active');
+    }
+})
+
+// ========== 画廊弹窗逻辑 ==========
+const cards=document.querySelectorAll('.card');
+const lightbox=document.getElementById('lightbox');
+const lightTitle=document.getElementById('lightTitle');
+const lightDesc=document.getElementById('lightDesc');
+const popImg=document.getElementById('popImg');
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        lightTitle.innerText=card.dataset.title;
+        lightDesc.innerText=card.dataset.desc;
+        popImg.src=card.dataset.img;
+        lightbox.style.display='flex';
+    }
+})
+
+function closeLight(){
+    lightbox.style.display='none';
+}
+lightbox.onclick=e=>{
+    if(e.target===lightbox) closeLight();
+}
+
+// ========== 搜索逻辑 ==========
+const searchInput=document.getElementById('searchInput');
+const noResultTip=document.getElementById('noResult');
+
+searchInput.addEventListener('input',function(){
+    let keyword=this.value.trim().toLowerCase();
+    let matchCount=0;
+
+    cards.forEach(card=>{
+        let title=card.dataset.title.toLowerCase();
+        let desc=card.dataset.desc.toLowerCase();
+        if(title.includes(keyword)||desc.includes(keyword)){
+            card.classList.remove('hide');
+            matchCount++;
+        }else{
+            card.classList.add('hide');
+        }
+    })
+
+    if(keyword!=='' && matchCount===0){
+        noResultTip.style.display='block';
+    }else{
+        noResultTip.style.display='none';
+    }
+})
+</script>
+
+</body>
+</html>
